@@ -1,23 +1,51 @@
 #include "DS.h"
 
-/* p-ийн зааж буй Queue-д x утгыг хийнэ */
+/* Queue-ийн төгсгөлд элемент нэмэх */
 void q_push(Queue *p, int x)
 {
-        /* Энд оруулах үйлдлийг хийнэ үү */
+    Elm *q = malloc(sizeof(Elm));
+
+    if (q == NULL)
+        return;
+
+    q->x = x;
+    q->next = NULL;
+
+    if (p->head == NULL) {
+        p->head = q;
+        p->tail = q;
+    } else {
+        p->tail->next = q;
+        p->tail = q;
+    }
+
+    p->len++;
 }
 
-/* p-ийн зааж буй Queue-с гаргана */
+/* Queue-ийн эхлэлээс элемент гаргах */
 void q_pop(Queue *p)
 {
-        /* Энд гаргах үйлдлийг хийнэ үү */
+    if (p->head == NULL)
+        return;
+
+    Elm *q = p->head;
+
+    p->head = p->head->next;
+
+    if (p->head == NULL)
+        p->tail = NULL;
+
+    free(q);
+    p->len--;
 }
 
-/*
-  p-ийн зааж буй Queue-н утгуудыг хэвлэнэ.
-  Хамгийн эхний элементээс эхлэн дарааллаар, нэг мөрөнд
-  нэг л элемент хэвлэнэ.
- */
+/* Queue-ийн бүх элементийг хэвлэх */
 void q_print(Queue *p)
 {
-        /* Энд хэвлэх үйлдлийг хийнэ үү */
+    Elm *q = p->head;
+
+    while (q != NULL) {
+        printf("%d\n", q->x);
+        q = q->next;
+    }
 }
